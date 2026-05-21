@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Emergency Services</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial;
+            background: #f1f5f9;
+            display: flex;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: #0f172a;
+            color: white;
+            padding: 20px;
+            position: fixed;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 14px;
+            margin: 10px 0;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: #1e293b;
+        }
+
+        .sidebar i {
+            margin-right: 10px;
+        }
+
+        /* MAIN */
+
+        .main {
+            margin-left: 270px;
+            width: 100%;
+            padding: 30px;
+        }
+
+        .topbar {
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            color: #0f172a;
+        }
+
+        /* GRID */
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        /* CARD */
+
+        .service-card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card i {
+            font-size: 50px;
+            margin-bottom: 20px;
+            color: #dc2626;
+        }
+
+        .service-card h2 {
+            margin-bottom: 15px;
+            color: #0f172a;
+        }
+
+        .service-card p {
+            color: #475569;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #dc2626;
+            margin: 15px 0;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            background: #0f172a;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #1e293b;
+        }
+
+        /* HELPLINE */
+
+        .helpline {
+            background: #dc2626;
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .helpline h2 {
+            margin-bottom: 10px;
+        }
+
+        .helpline p {
+            font-size: 20px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>Smart Village</h2>
+
+        <a href="/frontend/admin-dashboard.html">
+            <i class="fa-solid fa-chart-line"></i>
+            Dashboard
+        </a>
+
+        <a href="/frontend/citizens.html">
+            <i class="fa-solid fa-users"></i>
+            Citizens
+        </a>
+
+        <a href="/frontend/budget.html">
+            <i class="fa-solid fa-money-bill"></i>
+            Budget
+        </a>
+
+        <a href="/frontend/complaints.html">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            Complaints
+        </a>
+
+        <a href="/frontend/schemes.html">
+            <i class="fa-solid fa-building-columns"></i>
+            Schemes
+        </a>
+
+        <a href="/frontend/announcements.html">
+            <i class="fa-solid fa-bullhorn"></i>
+            Announcements
+        </a>
+
+        <a href="/frontend/emergency.html">
+            <i class="fa-solid fa-truck-medical"></i>
+            Emergency
+        </a>
+
+        <a href="/frontend/login.html">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </a>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <h1>Emergency Services</h1>
+
+        </div>
+
+        <!-- HELPLINE -->
+
+        <div class="helpline">
+
+            <h2>
+                24×7 Village Emergency Helpline
+            </h2>
+
+            <p>
+                📞 1800-123-456
+            </p>
+
+        </div>
+
+        <!-- SERVICES -->
+
+        <div class="service-grid">
+
+            <!-- POLICE -->
+
+            <div class="service-card">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                <h2>Police Station</h2>
+
+                <p>
+                    Village Police Assistance
+                </p>
+
+                <div class="number">
+                    100
+                </div>
+
+                <button onclick="callService('Police')">
+
+                    Call Now
+
+                </button>
+
+            </div>
+
+            <!-- AMBULANCE -->
+
+            <div class="service-card">
+
+                <i class="fa-solid fa-truck-medical"></i>
+
+                <h2>Ambulance</h2>
+
+                <p>
+                    Medical Emergency Support
+                </p>
+
+                <div class="number">
+                    108
+                </div>
+
+                <button onclick="callService('Ambulance')">
+
+                    Call Now
+
+                </button>
+
+            </div>
+
+            <!-- FIRE -->
+
+            <div class="service-card">
+
+                <i class="fa-solid fa-fire-extinguisher"></i>
+
+                <h2>Fire Brigade</h2>
+
+                <p>
+                    Fire Emergency Services
+                </p>
+
+                <div class="number">
+                    101
+                </div>
+
+                <button onclick="callService('Fire Brigade')">
+
+                    Call Now
+
+                </button>
+
+            </div>
+
+            <!-- HOSPITAL -->
+
+            <div class="service-card">
+
+                <i class="fa-solid fa-hospital"></i>
+
+                <h2>Village Hospital</h2>
+
+                <p>
+                    Health & Emergency Care
+                </p>
+
+                <div class="number">
+                    102
+                </div>
+
+                <button onclick="callService('Hospital')">
+
+                    Call Now
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function callService(service) {
+
+            alert(
+                "Connecting To:\n\n" +
+                service
+            );
+
+        }
+
+    </script>
+
+</body>
+
+</html>

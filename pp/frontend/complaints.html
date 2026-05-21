@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Smart Village Dashboard</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial;
+            background: #f1f5f9;
+            display: flex;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: #0f172a;
+            color: white;
+            padding: 20px;
+            position: fixed;
+            overflow-y: auto;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 14px;
+            margin: 10px 0;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: #1e293b;
+        }
+
+        .sidebar i {
+            margin-right: 10px;
+        }
+
+        /* MAIN */
+
+        .main {
+            margin-left: 270px;
+            width: 100%;
+            padding: 25px;
+        }
+
+        /* TOPBAR */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .topbar h1 {
+            color: #0f172a;
+        }
+
+        .top-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .clock {
+            font-size: 18px;
+            font-weight: bold;
+            color: #0f172a;
+        }
+
+        .notification {
+            background: #0f172a;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 10px;
+        }
+
+        /* CARDS */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+            color: #475569;
+        }
+
+        .card p {
+            font-size: 30px;
+            font-weight: bold;
+            color: #0f172a;
+        }
+
+        /* CHARTS */
+
+        .charts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .chart-box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .chart-box h2 {
+            margin-bottom: 20px;
+        }
+
+        canvas {
+            max-height: 320px;
+        }
+
+        /* WEATHER */
+
+        .weather {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .weather h2 {
+            margin-bottom: 20px;
+        }
+
+        .weather-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .weather-box {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .weather-box h3 {
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+
+        .weather-box p {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        /* PANELS */
+
+        .panels {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .panel h2 {
+            margin-bottom: 20px;
+        }
+
+        /* ANNOUNCEMENTS */
+
+        .announcement {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        /* TABLE */
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #0f172a;
+            color: white;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+
+        .pending {
+            color: #f59e0b;
+            font-weight: bold;
+        }
+
+        .resolved {
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        /* QUICK ACTIONS */
+
+        .actions-panel {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .actions-panel h2 {
+            margin-bottom: 20px;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .action-btn {
+            text-decoration: none;
+            background: #0f172a;
+            color: white;
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .action-btn:hover {
+            background: #1e293b;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:900px) {
+
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .charts,
+            .panels,
+            .weather-grid,
+            .actions {
+                grid-template-columns: 1fr;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>Smart Village</h2>
+
+        <a href="/frontend/admin-dashboard.html">
+            <i class="fa-solid fa-chart-line"></i>
+            Dashboard
+        </a>
+
+        <a href="/frontend/citizens.html">
+            <i class="fa-solid fa-users"></i>
+            Citizens
+        </a>
+
+        <a href="/frontend/budget.html">
+            <i class="fa-solid fa-money-bill"></i>
+            Budget
+        </a>
+
+        <a href="/frontend/complaints.html">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            Complaints
+        </a>
+
+        <a href="/frontend/schemes.html">
+            <i class="fa-solid fa-building-columns"></i>
+            Schemes
+        </a>
+
+        <a href="/frontend/announcements.html">
+            <i class="fa-solid fa-bullhorn"></i>
+            Announcements
+        </a>
+
+        <a href="/frontend/emergency.html">
+            <i class="fa-solid fa-truck-medical"></i>
+            Emergency
+        </a>
+
+        <a href="/frontend/login.html">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </a>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <h1>Admin Dashboard</h1>
+
+            <div class="top-right">
+
+                <div class="clock" id="clock"></div>
+
+                <div class="notification">
+
+                    🔔 3 New Complaints
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CARDS -->
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h3>Total Citizens</h3>
+
+                <p>3842</p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Open Complaints</h3>
+
+                <p>23</p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Total Budget</h3>
+
+                <p>₹10L</p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Government Schemes</h3>
+
+                <p>12</p>
+
+            </div>
+
+        </div>
+
+        <!-- CHARTS -->
+
+        <div class="charts">
+
+            <!-- CITIZEN CHART -->
+
+            <div class="chart-box">
+
+                <h2>Citizen Analytics</h2>
+
+                <canvas id="citizenChart"></canvas>
+
+            </div>
+
+            <!-- BUDGET CHART -->
+
+            <div class="chart-box">
+
+                <h2>Budget Usage</h2>
+
+                <canvas id="budgetChart"></canvas>
+
+            </div>
+
+        </div>
+
+        <!-- WEATHER -->
+
+        <div class="weather">
+
+            <h2>Weather Information</h2>
+
+            <div class="weather-grid">
+
+                <div class="weather-box">
+
+                    <h3>🌡 Temperature</h3>
+
+                    <p>26°C</p>
+
+                </div>
+
+                <div class="weather-box">
+
+                    <h3>💧 Humidity</h3>
+
+                    <p>70%</p>
+
+                </div>
+
+                <div class="weather-box">
+
+                    <h3>🌬 Wind Speed</h3>
+
+                    <p>12 km/h</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PANELS -->
+
+        <div class="panels">
+
+            <!-- ANNOUNCEMENTS -->
+
+            <div class="panel">
+
+                <h2>Latest Announcements</h2>
+
+                <div class="announcement">
+
+                    Water supply maintenance tomorrow.
+
+                </div>
+
+                <div class="announcement">
+
+                    Vaccination camp on Sunday.
+
+                </div>
+
+                <div class="announcement">
+
+                    Village meeting at 5 PM.
+
+                </div>
+
+            </div>
+
+            <!-- RECENT COMPLAINTS -->
+
+            <div class="panel">
+
+                <h2>Recent Complaints</h2>
+
+                <table>
+
+                    <tr>
+
+                        <th>Name</th>
+                        <th>Issue</th>
+                        <th>Status</th>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Rahul</td>
+                        <td>Water Problem</td>
+                        <td class="pending">
+                            Pending
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Priya</td>
+                        <td>Road Damage</td>
+                        <td class="resolved">
+                            Resolved
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Amit</td>
+                        <td>Electricity</td>
+                        <td class="pending">
+                            Pending
+                        </td>
+
+                    </tr>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <!-- QUICK ACTIONS -->
+
+        <div class="actions-panel">
+
+            <h2>Quick Actions</h2>
+
+            <div class="actions">
+
+                <a class="action-btn" href="/frontend/citizens.html">
+
+                    Add Citizen
+
+                </a>
+
+                <a class="action-btn" href="/frontend/complaints.html">
+
+                    View Complaints
+
+                </a>
+
+                <a class="action-btn" href="/frontend/budget.html">
+
+                    Update Budget
+
+                </a>
+
+                <a class="action-btn" href="/frontend/announcements.html">
+
+                    Add Notice
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        /* LIVE CLOCK */
+
+        function updateClock() {
+
+            let now = new Date();
+
+            document.getElementById(
+                "clock"
+            ).innerHTML =
+                now.toLocaleTimeString();
+
+        }
+
+        setInterval(updateClock, 1000);
+
+        updateClock();
+
+        /* CITIZEN CHART */
+
+        const citizenChart =
+            document.getElementById(
+                "citizenChart"
+            );
+
+        new Chart(citizenChart, {
+
+            type: "pie",
+
+            data: {
+
+                labels: [
+                    "Male",
+                    "Female",
+                    "Children"
+                ],
+
+                datasets: [{
+
+                    data: [
+                        2000,
+                        1600,
+                        242
+                    ],
+
+                    backgroundColor: [
+                        "#3b82f6",
+                        "#ec4899",
+                        "#10b981"
+                    ]
+
+                }]
+            }
+
+        });
+
+        /* BUDGET CHART */
+
+        const budgetChart =
+            document.getElementById(
+                "budgetChart"
+            );
+
+        new Chart(budgetChart, {
+
+            type: "bar",
+
+            data: {
+
+                labels: [
+                    "Road",
+                    "Health",
+                    "Education",
+                    "Water"
+                ],
+
+                datasets: [{
+
+                    label: "Budget Used",
+
+                    data: [
+                        250000,
+                        150000,
+                        200000,
+                        100000
+                    ],
+
+                    backgroundColor: [
+                        "#3b82f6",
+                        "#10b981",
+                        "#f59e0b",
+                        "#ef4444"
+                    ]
+
+                }]
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

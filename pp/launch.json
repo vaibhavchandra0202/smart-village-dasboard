@@ -1,0 +1,20 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Smart Village Server",
+      "request": "launch",
+      "mainClass": "com.smartvillage.VillageServer",
+      "projectName": "SmartVillage",
+      "classPaths": [
+        "${workspaceFolder}/backend/bin",
+        "${workspaceFolder}/backend/lib/mysql-connector-j-8.x.xx.jar"
+      ],
+      "sourcePaths": [
+        "${workspaceFolder}/backend/src"
+      ],
+      "console": "integratedTerminal"
+    }
+  ]
+}

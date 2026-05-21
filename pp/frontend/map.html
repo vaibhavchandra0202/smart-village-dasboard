@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Village Map</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial;
+            background: #f1f5f9;
+            display: flex;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: #0f172a;
+            color: white;
+            padding: 20px;
+            position: fixed;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 14px;
+            margin: 10px 0;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: #1e293b;
+        }
+
+        .sidebar i {
+            margin-right: 10px;
+        }
+
+        /* MAIN */
+
+        .main {
+            margin-left: 270px;
+            width: 100%;
+            padding: 30px;
+        }
+
+        .topbar {
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            color: #0f172a;
+        }
+
+        /* MAP */
+
+        .map-box {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        iframe {
+            width: 100%;
+            height: 500px;
+            border: none;
+            border-radius: 12px;
+        }
+
+        /* INFO CARDS */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            color: #0f172a;
+        }
+
+        .card p {
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        .card i {
+            font-size: 30px;
+            margin-bottom: 15px;
+            color: #3b82f6;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:900px) {
+
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>Smart Village</h2>
+
+        <a href="/frontend/admin-dashboard.html">
+            <i class="fa-solid fa-chart-line"></i>
+            Dashboard
+        </a>
+
+        <a href="/frontend/map.html">
+            <i class="fa-solid fa-map-location-dot"></i>
+            Village Map
+        </a>
+
+        <a href="/frontend/gallery.html">
+            <i class="fa-solid fa-image"></i>
+            Gallery
+        </a>
+
+        <a href="/frontend/emergency.html">
+            <i class="fa-solid fa-phone"></i>
+            Emergency
+        </a>
+
+        <a href="/frontend/login.html">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </a>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <h1>Village Map & Nearby Services</h1>
+
+        </div>
+
+        <!-- MAP -->
+
+        <div class="map-box">
+
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d109741.16702800446!2d75.72165295!3d30.9004734!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391a81f3c1f2f6f9%3A0x6f8f2f0a4d7b7e7!2sVillage!5e0!3m2!1sen!2sin!4v1715854000000!5m2!1sen!2sin"
+                allowfullscreen="" loading="lazy">
+            </iframe>
+
+        </div>
+
+        <!-- INFO -->
+
+        <div class="cards">
+
+            <div class="card">
+
+                <i class="fa-solid fa-school"></i>
+
+                <h3>Village School</h3>
+
+                <p>
+                    Smart education facilities available
+                    with digital classrooms.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-hospital"></i>
+
+                <h3>Primary Health Center</h3>
+
+                <p>
+                    24×7 healthcare support and emergency
+                    medical services.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-building-columns"></i>
+
+                <h3>Panchayat Office</h3>
+
+                <p>
+                    Administrative office for village
+                    governance and development.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-bus"></i>
+
+                <h3>Transport Services</h3>
+
+                <p>
+                    Public transportation and road
+                    connectivity facilities.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

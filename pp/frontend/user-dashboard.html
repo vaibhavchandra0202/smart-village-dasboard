@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>User Dashboard</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial;
+            background: #f1f5f9;
+            display: flex;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: #0f172a;
+            color: white;
+            padding: 20px;
+            position: fixed;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 14px;
+            margin: 10px 0;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: #1e293b;
+        }
+
+        .sidebar i {
+            margin-right: 10px;
+        }
+
+        /* MAIN */
+
+        .main {
+            margin-left: 270px;
+            width: 100%;
+            padding: 30px;
+        }
+
+        /* TOPBAR */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .topbar h1 {
+            color: #0f172a;
+        }
+
+        /* PROFILE */
+
+        .profile {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile h2 {
+            margin-bottom: 15px;
+        }
+
+        .profile p {
+            margin-bottom: 10px;
+            color: #475569;
+        }
+
+        /* CARDS */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: #475569;
+        }
+
+        .card p {
+            font-size: 28px;
+            font-weight: bold;
+            color: #0f172a;
+        }
+
+        /* FORM */
+
+        .form-box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-box h2 {
+            margin-bottom: 20px;
+        }
+
+        .form-box input,
+        .form-box select,
+        .form-box textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .form-box button {
+            padding: 12px 20px;
+            border: none;
+            background: #0f172a;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .form-box button:hover {
+            background: #1e293b;
+        }
+
+        /* PANELS */
+
+        .panels {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .panel h2 {
+            margin-bottom: 20px;
+        }
+
+        /* ANNOUNCEMENTS */
+
+        .announcement {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        /* TABLE */
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #0f172a;
+            color: white;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+
+        .pending {
+            color: #f59e0b;
+            font-weight: bold;
+        }
+
+        .resolved {
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        /* EMERGENCY */
+
+        .emergency-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .emergency-box {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .emergency-box h3 {
+            margin-bottom: 10px;
+        }
+
+        .emergency-box p {
+            font-size: 22px;
+            font-weight: bold;
+            color: #dc2626;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:900px) {
+
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .panels,
+            .emergency-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>User Panel</h2>
+
+        <a href="/frontend/user-dashboard.html">
+            <i class="fa-solid fa-house"></i>
+            Dashboard
+        </a>
+
+        <a href="/frontend/complaints.html">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            Complaints
+        </a>
+
+        <a href="/frontend/schemes.html">
+            <i class="fa-solid fa-building-columns"></i>
+            Schemes
+        </a>
+
+        <a href="/frontend/announcements.html">
+            <i class="fa-solid fa-bullhorn"></i>
+            Announcements
+        </a>
+
+        <a href="/frontend/emergency.html">
+            <i class="fa-solid fa-phone"></i>
+            Emergency
+        </a>
+
+        <a href="/frontend/login.html">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </a>
+        <a href="/frontend/help.html">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </a>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <h1>Welcome User</h1>
+
+        </div>
+
+        <!-- PROFILE -->
+
+        <div class="profile">
+
+            <h2>User Profile</h2>
+
+            <p><strong>Name:</strong> Rahul Sharma</p>
+
+            <p><strong>Village:</strong> Green Valley</p>
+
+            <p><strong>Mobile:</strong> 9876543210</p>
+
+            <p><strong>Status:</strong> Active Citizen</p>
+
+        </div>
+
+        <!-- CARDS -->
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h3>Total Complaints</h3>
+
+                <p>5</p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Resolved</h3>
+
+                <p>3</p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Pending</h3>
+
+                <p>2</p>
+
+            </div>
+
+        </div>
+
+        <!-- RAISE COMPLAINT -->
+
+        <div class="form-box">
+
+            <h2>Raise Complaint</h2>
+
+            <input type="text" id="issue" placeholder="Complaint Title">
+
+            <select id="category">
+
+                <option>Water</option>
+                <option>Road</option>
+                <option>Electricity</option>
+
+            </select>
+
+            <textarea id="description" rows="5" placeholder="Complaint Description"></textarea>
+
+            <button onclick="submitComplaint()">
+
+                Submit Complaint
+
+            </button>
+
+        </div>
+
+        <!-- PANELS -->
+
+        <div class="panels">
+
+            <!-- COMPLAINT TRACKING -->
+
+            <div class="panel">
+
+                <h2>Complaint Tracking</h2>
+
+                <table>
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Issue</th>
+                        <th>Status</th>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>1</td>
+                        <td>Water Problem</td>
+                        <td class="pending">
+                            Pending
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>2</td>
+                        <td>Road Damage</td>
+                        <td class="resolved">
+                            Resolved
+                        </td>
+
+                    </tr>
+
+                </table>
+
+            </div>
+
+            <!-- ANNOUNCEMENTS -->
+
+            <div class="panel">
+
+                <h2>Latest Announcements</h2>
+
+                <div class="announcement">
+
+                    Water supply maintenance tomorrow.
+
+                </div>
+
+                <div class="announcement">
+
+                    Vaccination camp on Sunday.
+
+                </div>
+
+                <div class="announcement">
+
+                    Village meeting at 5 PM.
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- EMERGENCY -->
+
+        <h2 style="margin-bottom:20px;">
+            Emergency Contacts
+        </h2>
+
+        <div class="emergency-grid">
+
+            <div class="emergency-box">
+
+                <h3>Police</h3>
+
+                <p>100</p>
+
+            </div>
+
+            <div class="emergency-box">
+
+                <h3>Ambulance</h3>
+
+                <p>108</p>
+
+            </div>
+
+            <div class="emergency-box">
+
+                <h3>Fire Brigade</h3>
+
+                <p>101</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function submitComplaint() {
+
+            let issue =
+                document.getElementById(
+                    "issue"
+                ).value;
+
+            if (issue === "") {
+
+                alert("Please enter complaint");
+
+                return;
+
+            }
+
+            alert(
+                "Complaint Submitted Successfully"
+            );
+
+            document.getElementById(
+                "issue"
+            ).value = "";
+
+            document.getElementById(
+                "description"
+            ).value = "";
+
+        }
+
+    </script>
+
+</body>
+
+</html>

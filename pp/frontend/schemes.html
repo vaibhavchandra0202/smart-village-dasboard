@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Government Schemes</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial;
+            background: #f1f5f9;
+            display: flex;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: #0f172a;
+            color: white;
+            padding: 20px;
+            position: fixed;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 14px;
+            margin: 10px 0;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: #1e293b;
+        }
+
+        .sidebar i {
+            margin-right: 10px;
+        }
+
+        /* MAIN */
+
+        .main {
+            margin-left: 270px;
+            width: 100%;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            color: #0f172a;
+        }
+
+        /* SEARCH */
+
+        .search-box {
+            margin-bottom: 25px;
+        }
+
+        .search-box input {
+            width: 350px;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        /* SCHEME CARDS */
+
+        .scheme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .scheme-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: 0.3s;
+        }
+
+        .scheme-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .scheme-card h2 {
+            color: #0f172a;
+            margin-bottom: 15px;
+        }
+
+        .scheme-card p {
+            color: #475569;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 6px 12px;
+            border-radius: 20px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            background: #0f172a;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e293b;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>Smart Village</h2>
+
+        <a href="/frontend/admin-dashboard.html">
+            <i class="fa-solid fa-chart-line"></i>
+            Dashboard
+        </a>
+
+        <a href="/frontend/citizens.html">
+            <i class="fa-solid fa-users"></i>
+            Citizens
+        </a>
+
+        <a href="/frontend/budget.html">
+            <i class="fa-solid fa-money-bill"></i>
+            Budget
+        </a>
+
+        <a href="/frontend/complaints.html">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            Complaints
+        </a>
+
+        <a href="/frontend/schemes.html">
+            <i class="fa-solid fa-building-columns"></i>
+            Schemes
+        </a>
+
+        <a href="/frontend/announcements.html">
+            <i class="fa-solid fa-bullhorn"></i>
+            Announcements
+        </a>
+
+        <a href="/frontend/login.html">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </a>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main">
+
+        <div class="topbar">
+
+            <h1>Government Schemes</h1>
+
+        </div>
+
+        <!-- SEARCH -->
+
+        <div class="search-box">
+
+            <input type="text" id="searchScheme" placeholder="Search schemes..." onkeyup="searchScheme()">
+
+        </div>
+
+        <!-- SCHEME GRID -->
+
+        <div class="scheme-grid" id="schemeContainer">
+
+            <!-- CARD 1 -->
+
+            <div class="scheme-card">
+
+                <h2>PM Kisan Yojana</h2>
+
+                <div class="tag">
+                    Farmers
+                </div>
+
+                <p>
+                    Financial support scheme for farmers.
+                </p>
+
+                <p>
+                    Benefit: ₹6000 yearly assistance.
+                </p>
+
+                <p>
+                    Eligibility: Small and marginal farmers.
+                </p>
+
+                <button onclick="applyScheme('PM Kisan Yojana')">
+                    Apply Now
+                </button>
+
+            </div>
+
+            <!-- CARD 2 -->
+
+            <div class="scheme-card">
+
+                <h2>Ayushman Bharat</h2>
+
+                <div class="tag">
+                    Healthcare
+                </div>
+
+                <p>
+                    Health insurance support for families.
+                </p>
+
+                <p>
+                    Benefit: ₹5 lakh medical coverage.
+                </p>
+
+                <p>
+                    Eligibility: Low-income families.
+                </p>
+
+                <button onclick="applyScheme('Ayushman Bharat')">
+                    Apply Now
+                </button>
+
+            </div>
+
+            <!-- CARD 3 -->
+
+            <div class="scheme-card">
+
+                <h2>PM Awas Yojana</h2>
+
+                <div class="tag">
+                    Housing
+                </div>
+
+                <p>
+                    Affordable housing scheme.
+                </p>
+
+                <p>
+                    Benefit: Financial support for houses.
+                </p>
+
+                <p>
+                    Eligibility: Economically weaker section.
+                </p>
+
+                <button onclick="applyScheme('PM Awas Yojana')">
+                    Apply Now
+                </button>
+
+            </div>
+
+            <!-- CARD 4 -->
+
+            <div class="scheme-card">
+
+                <h2>Skill India Mission</h2>
+
+                <div class="tag">
+                    Education
+                </div>
+
+                <p>
+                    Skill development and training program.
+                </p>
+
+                <p>
+                    Benefit: Free professional training.
+                </p>
+
+                <p>
+                    Eligibility: Youth above 18 years.
+                </p>
+
+                <button onclick="applyScheme('Skill India Mission')">
+                    Apply Now
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function applyScheme(name) {
+
+            alert(
+                "Application Submitted For:\n\n" +
+                name
+            );
+
+        }
+
+        function searchScheme() {
+
+            let input =
+                document.getElementById(
+                    "searchScheme"
+                ).value.toLowerCase();
+
+            let cards =
+                document.querySelectorAll(
+                    ".scheme-card"
+                );
+
+            cards.forEach(card => {
+
+                let text =
+                    card.innerText.toLowerCase();
+
+                card.style.display =
+                    text.includes(input)
+                        ? "block"
+                        : "none";
+
+            });
+
+        }
+
+    </script>
+
+</body>
+
+</html>
